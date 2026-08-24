@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — ScanKaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="contact.css">
+</head>
+<body>
+<div class="auth-gate hidden" id="authGate">
+  <div class="auth-card">
+    <button type="button" class="auth-close" id="authCloseBtn" onclick="authCloseModal()">✕</button>
+    <div class="auth-brand"><span class="logo-mark">▦</span> ScanKaro</div>
+
+    <div id="authMainViews">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="authTabLogin" onclick="authShow('login')">Login</button>
+        <button type="button" class="auth-tab" id="authTabRegister" onclick="authShow('register')">Register</button>
+      </div>
+
+      <div id="authLoginView">
+        <div class="field"><label>Email</label><input id="loginEmail" type="email" placeholder="you@example.com"></div>
+        <div class="field"><label>Password</label>
+          <div class="pass-wrap"><input id="loginPassword" type="password" placeholder="••••••••">
+          <button type="button" class="pass-toggle" onclick="authTogglePass('loginPassword',this)">👁</button></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%; margin-top:6px;" onclick="authLogin()">Login</button>
+        <p class="auth-switch"><a onclick="authShow('forgot')">Forgot password?</a></p>
+      </div>
+
+      <div id="authRegisterView" class="hidden">
+        <div class="profile-avatar-wrap" style="margin-bottom:18px;">
+          <div class="profile-avatar-large" id="regAvatarPreview"></div>
+          <label for="regPhotoInput" class="profile-avatar-edit" title="Add photo">📷</label>
+          <input type="file" id="regPhotoInput" accept="image/*" class="hidden">
+        </div>
+        <div class="field"><label>Full Name</label><input id="regName" placeholder="Your name"></div>
+        <div class="field"><label>Email</label><input id="regEmail" type="email" placeholder="you@example.com"></div>
+        <div class="field"><label>Password</label>
+          <div class="pass-wrap"><input id="regPassword" type="password" placeholder="Min 6 characters">
+          <button type="button" class="pass-toggle" onclick="authTogglePass('regPassword',this)">👁</button></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%; margin-top:6px;" onclick="authRegister()">Create Account</button>
+      </div>
+    </div>
+
+    <div id="authForgotView" class="hidden">
+      <button type="button" class="auth-back" onclick="authShow('login')">← Back to login</button>
+      <h2 class="auth-forgot-title">Reset your password</h2>
+      <p class="auth-sub">Enter your registered email and choose a new password</p>
+      <div class="field"><label>Email</label><input id="forgotEmail" type="email" placeholder="you@example.com"></div>
+      <div class="field"><label>New Password</label>
+        <div class="pass-wrap"><input id="forgotNewPassword" type="password" placeholder="Min 6 characters">
+        <button type="button" class="pass-toggle" onclick="authTogglePass('forgotNewPassword',this)">👁</button></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%; margin-top:6px;" onclick="authResetPassword()">Reset Password</button>
+    </div>
+
+    <p id="authMsg" class="auth-msg"></p>
+  </div>
+</div>
+
+<div class="auth-gate hidden" id="profileModal">
+  <div class="auth-card">
+    <button type="button" class="auth-close" onclick="closeProfileModal()">✕</button>
+    <div class="auth-brand">Your Profile</div>
+    <div class="profile-avatar-wrap">
+      <div class="profile-avatar-large" id="profileModalAvatar"></div>
+      <label for="profilePhotoInput" class="profile-avatar-edit" title="Change photo">📷</label>
+      <input type="file" id="profilePhotoInput" accept="image/*" class="hidden">
+    </div>
+    <div class="field"><label>Name</label><input id="profileNameInput" placeholder="Your name"></div>
+    <div class="field"><label>Email</label><input id="profileEmailInput" disabled></div>
+    <button class="btn btn-primary" style="width:100%;" onclick="saveProfile()">Save Changes</button>
+    <button class="btn btn-outline" style="width:100%; margin-top:10px;" onclick="closeProfileModal(); authLogout();">Logout</button>
+    <p id="profileMsg" class="auth-msg"></p>
+  </div>
+</div>
+
+<div class="welcome-popup-overlay hidden" id="welcomePopupOverlay">
+  <div class="welcome-popup-card">
+    <button type="button" class="auth-close" onclick="closeWelcomePopup()">✕</button>
+    <div class="welcome-popup-icon">🎉</div>
+    <h3>All 61 Tools Available!</h3>
+    <p>From QR codes and image tools to calculators, document generators, and UPI payment QR codes — everything on ScanKaro is free and runs instantly in your browser. Browsing is open to everyone; just log in when you're ready to actually use a tool.</p>
+    <a href="tools.html" class="btn btn-primary" style="width:100%;">Explore All Tools</a>
+  </div>
+</div>
+
+  <header>
+    <div class="wrap nav-top">
+      <a href="index.html" class="logo"><span class="logo-mark">▦</span> ScanKaro</a>
+      <nav class="menu" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="tools.html">Tools</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <button class="icon-btn" id="themeToggle" title="Dark mode">🌙</button>
+        <button class="btn btn-outline" id="authHeaderBtn" style="padding:8px 16px; font-size:.8rem;" onclick="authHeaderBtnClick()">Login</button>
+        <div class="profile-chip hidden" id="profileChip" onclick="openProfileModal()">
+          <div class="profile-avatar" id="profileAvatarImg"></div>
+          <span class="profile-name" id="profileNameLabel"></span>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="tools.html">Tools</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+  </header>
+
+<main class="wrap">
+  <div class="section" style="padding-top:40px;">
+    <div class="section-head"><div class="eyebrow">Contact</div><h2>Get in touch</h2></div>
+    <div class="contact-grid">
+      <div>
+        <div class="info-row"><div class="ic">📍</div><div><b>Address</b><p>Connaught Place, New Delhi, India</p></div></div>
+        <div class="info-row"><div class="ic">✉️</div><div><b>Email</b><p>hello@scankaro.app</p></div></div>
+        <div class="info-row"><div class="ic">📞</div><div><b>Phone</b><p>+91 98765 43210</p></div></div>
+      </div>
+      <form id="contactForm">
+        <div class="field"><label>Name</label><input id="cfName" required placeholder="Your name"></div>
+        <div class="field"><label>Email</label><input id="cfEmail" type="email" required placeholder="you@example.com"></div>
+        <div class="field"><label>Message</label><textarea id="cfMsg" rows="4" required placeholder="How can we help?"></textarea></div>
+        <button class="btn btn-primary" style="width:100%;">Send Message</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+  <footer>
+    <div class="wrap foot-newsletter">
+      <div>
+        <h3>Stay in the loop</h3>
+        <p>Get notified when new tools launch — no spam, ever.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" placeholder="you@example.com" required>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+    <div class="wrap foot-grid">
+      <div class="foot-reveal">
+        <a href="index.html" class="logo"><span class="logo-mark">▦</span> ScanKaro</a>
+        <p>Free online tools for everyday digital tasks — fast, simple, always free to start.</p>
+        <div class="social-row">
+          <a href="#" title="Twitter">𝕏</a>
+          <a href="#" title="Facebook">f</a>
+          <a href="#" title="Instagram">◎</a>
+          <a href="#" title="LinkedIn">in</a>
+        </div>
+      </div>
+      <div class="foot-reveal">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="tools.html">Tools</a>
+      </div>
+      <div class="foot-reveal">
+        <h4>More</h4>
+        <a href="gallery.html">Gallery</a>
+        <a href="blog.html">Blog</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="foot-reveal">
+        <h4>Contact</h4>
+        <p>📍 Connaught Place, New Delhi</p>
+        <p>✉️ hello@scankaro.app</p>
+        <p>📞 +91 98765 43210</p>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <div>© <span id="year"></span> ScanKaro. Made with ❤️ in India. All rights reserved.</div>
+      <div class="links"><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a></div>
+    </div>
+  </footer>
+  <button id="backTop" title="Back to top">↑</button>
+
+<div class="toast" id="toast"></div>
+
+<script src="contact.js"></script>
+</body>
+</html>
